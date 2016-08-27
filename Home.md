@@ -24,7 +24,88 @@
 <a name="head1"></a>
 ### 1. Class, Functions and Variables Declarations:
 ###### [Summary](#summary1)
-<p></p>
+
+For declaration:
+#### 1.1_UpperCamelCase:** this change the first letter should be upper case obligatorily, normally used in the statements:
+Class name
+Name Of Enums
+Name Interfaces
+```ruby
+class CompanyDenunciation < ActiveRecord::Base
+end
+```
+```ruby
+class Evaluation < ActiveRecord::Base
+end
+```
+```ruby
+class Topic < ActiveRecord::Base
+end
+```
+#### 1.2_Snake Case:** Since this is the difference that with snake case letters, and is used in the statements:
+Attributes
+```ruby
+	has_many :company_denunciations
+	has_many :topic_comments
+	has_many :company_denunciations
+```
+
+#### 1.3 There should always be a line break after the class declaration, and before the end of the class (the last end) .
+```ruby
+class CommentsController < ApplicationController
+
+	def create
+		comment = Comment.create(comment_params)
+		redirect_to Topic.find(params[:comment][:topic_id])
+	end
+
+	def edit
+		comment = Comment.find(params[:comment][:comment_id])
+		edit_comment_params(comment)
+		redirect_to Topic.find(comment.topic_id)
+	end
+
+	def destroy
+		comment = Comment.find(params[:format])
+		topic = comment.topic_id
+		comment.denunciations.delete_all
+		comment.destroy
+		redirect_to Topic.find(topic)
+	end
+	
+
+	private
+		def comment_params
+			params[:comment].permit(:description, :user_id, :topic_id)
+		end
+
+		def edit_comment_params(comment)
+			comment.update_attributes(:description => params[:comment][:new_description])
+		End
+
+end	
+```
+#### 1.4_Never abbreviate the names, they help to know what’s happening in the code, even when the name become large.
+## Wrong
+```ruby
+@total_ev
+@company_att
+```
+## Right
+```ruby
+@total_evaluations
+@company_attributes
+```
+#### 1.5_There’s no case to use variables like ‘i’ or ‘j’. All variables must have an association to its context, like the following example (using an each-do):
+```ruby
+def update_company_user(companies)
+  		companies.each do |company|
+  			company.update_attributes(authenticated: false)
+  		end	
+  	End
+```
+#### 1.6_There should always be a space before and after the inheritance. 
+Example: CreateUsers < ActiveRecord::Migration
 
 <a name="head2"></a>
 ### 2. Indent Style, braces and operators:
