@@ -43,7 +43,7 @@ def update
     end 
 
  end
-```ruby
+``
 
 * To better read and understand the code, the use of two spaces for instructions that are related will be adopted as the standard of indentation. Each line will have a limit of 120 characters to be used.
 ```ruby
@@ -64,7 +64,7 @@ class ParsersController < ApplicationController
 	end
 	
 end
-```ruby
+```
 
 
 <a name="head3"></a>
@@ -85,8 +85,7 @@ end
  		post '/company/new' => 'companies#create', as: 'create_company'
   		post 'company/edit' => 'companies#edit', as: 'edit_company'
   		post '/company/update' => 'companies#update', as: 'update_company'
-```ruby
-
+```
 
 <a name="head5"></a>
 ### 5. Header Style:
@@ -102,7 +101,7 @@ end
 # Purpose: ??????.
 # Avalia Mais.
 # FGA - Universidade de Brasíilia UnB.
-```ruby
+```
 
 
 <a name="head6"></a>
@@ -126,5 +125,5 @@ end
 ###### [Summary](#summary8)
 
 * Every variable must be initialized and they should be declared when they will be used
-Every if statement must have an additional else statement
+* Every if statement must have an additional else statement
 
