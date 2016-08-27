@@ -8,7 +8,7 @@
 <a name="summary6"></a>
 <a name="summary7"></a>
 
-## DEFAULT STYLE PROGRAMMING
+### DEFAULT STYLE PROGRAMMING
 ### SUMARY
 1. [Class, Functions and Variables Declarations](#head1)<br />
 2. [Indent Style, braces and operators](#head2)<br />
