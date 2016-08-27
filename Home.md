@@ -26,7 +26,7 @@
 ###### [Summary](#summary1)
 
 For declaration:
-#### 1.1_UpperCamelCase:** this change the first letter should be upper case obligatorily, normally used in the statements:
+### 1.1 UpperCamelCase:** this change the first letter should be upper case obligatorily, normally used in the statements:
 Class name
 Name Of Enums
 Name Interfaces
@@ -42,7 +42,7 @@ end
 class Topic < ActiveRecord::Base
 end
 ```
-#### 1.2_Snake Case:** Since this is the difference that with snake case letters, and is used in the statements:
+### 1.2 Snake Case:** Since this is the difference that with snake case letters, and is used in the statements:
 Attributes
 ```ruby
 	has_many :company_denunciations
@@ -50,7 +50,7 @@ Attributes
 	has_many :company_denunciations
 ```
 
-#### 1.3 There should always be a line break after the class declaration, and before the end of the class (the last end) .
+### 1.3 There should always be a line break after the class declaration, and before the end of the class (the last end) .
 ```ruby
 class CommentsController < ApplicationController
 
@@ -85,18 +85,18 @@ class CommentsController < ApplicationController
 
 end	
 ```
-#### 1.4_Never abbreviate the names, they help to know what’s happening in the code, even when the name become large.
-## Wrong
+### 1.4 Never abbreviate the names, they help to know what’s happening in the code, even when the name become large.
+#### Wrong
 ```ruby
 @total_ev
 @company_att
 ```
-## Right
+#### Right
 ```ruby
 @total_evaluations
 @company_attributes
 ```
-#### 1.5_There’s no case to use variables like ‘i’ or ‘j’. All variables must have an association to its context, like the following example (using an each-do):
+### 1.5 There’s no case to use variables like ‘i’ or ‘j’. All variables must have an association to its context, like the following example (using an each-do):
 ```ruby
 def update_company_user(companies)
   		companies.each do |company|
@@ -104,7 +104,7 @@ def update_company_user(companies)
   		end	
   	End
 ```
-#### 1.6_There should always be a space before and after the inheritance. 
+### 1.6 There should always be a space before and after the inheritance. 
 Example: CreateUsers < ActiveRecord::Migration
 
 <a name="head2"></a>
