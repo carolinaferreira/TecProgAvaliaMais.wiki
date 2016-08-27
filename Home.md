@@ -19,6 +19,8 @@
 7. [Exceptions](#head7)<br />
 8. [Good habits](#head8)<br />
 
+
+
 <a name="head1"></a>
 ### 1. Class, Functions and Variables Declarations:
 ###### [Summary](#summary1)
