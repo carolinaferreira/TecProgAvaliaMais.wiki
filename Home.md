@@ -108,7 +108,7 @@ def update_company_user(companies)
 Example: CreateUsers < ActiveRecord::Migration
 
 <a name="head2"></a>
-### 2. Indent Style, braces and operators:
+## 2. Indent Style, braces and operators:
 ###### [Summary](#summary2)
 
 * The use of braces in ruby is optional, though it might not be used in the project. In operators, all of then ‘(‘ , ‘{‘, ‘[‘, ‘=’, ‘<’, ‘-’, ‘+’ don’t use space before and after the parameter.
@@ -149,13 +149,13 @@ end
 
 
 <a name="head3"></a>
-### 3. Methods:
+## 3. Methods:
 ###### [Summary](#summary3)
 
 * Methods must be written in Snake Case all in lower case.
 
 <a name="head4"></a>
-### 4. Routes:
+## 4. Routes:
 ###### [Summary](#summary4)
 
 * Types of routes must stay together, and ordered by name.
@@ -169,7 +169,7 @@ end
 ```
 
 <a name="head5"></a>
-### 5. Header Style:
+## 5. Header Style:
 ###### [Summary](#summary5)
 
 * There should always be the filename;
@@ -186,7 +186,7 @@ end
 
 
 <a name="head6"></a>
-### 6. Comments:
+## 6. Comments:
 ###### [Summary](#summary6)
 
 * Comments only in English and must be started in lower case 
@@ -196,13 +196,13 @@ end
 
 
 <a name="head7"></a>
-### 7. Exceptions:
+## 7. Exceptions:
 ###### [Summary](#summary7)
 
 * Exception handling is used to prevent possible errors that may appear on the user's face. Exceptions in this project if its implementation is necessary, will be implemented in the same way as in ruby on rails using: begin, end and rescue.
 
 <a name="head8"></a>
-### 8. Good habits:
+## 8. Good habits:
 ###### [Summary](#summary8)
 
 * Every variable must be initialized and they should be declared when they will be used
