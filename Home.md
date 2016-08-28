@@ -152,7 +152,10 @@ end
 ## 3. Methods:
 ###### [Summary](#summary3)
 
-* Methods must be written in Snake Case all in lower case.
+* Methods must be written in Snake Case all in lower case.<br />
+```ruby
+def vote_params
+```
 
 <a name="head4"></a>
 ## 4. Routes:
