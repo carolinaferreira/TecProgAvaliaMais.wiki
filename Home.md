@@ -7,6 +7,7 @@
 <a name="summary5"></a>
 <a name="summary6"></a>
 <a name="summary7"></a>
+<a name="summary8"></a>
 
 ### DEFAULT STYLE PROGRAMMING
 ### SUMARY
@@ -18,7 +19,7 @@
 6. [Comments](#head6)<br />
 7. [Exceptions](#head7)<br />
 8. [Good habits](#head8)<br />
-
+9. [Blank Lines](#head9)<br />
 
 
 <a name="head1"></a>
@@ -211,3 +212,107 @@ def vote_params
 * Every variable must be initialized and they should be declared when they will be used
 * Every if statement must have an additional else statement
 
+<a name="head9"></a>
+## 9. Blank Lines:
+###### [Summary](#summary8)
+
+* The first line in the class should be blank line;
+
+Example: 
+```ruby
+class QuestionsController < ApplicationController
+
+  # Checks for user logged in.
+  before_action :authenticate_use
+  before_action :authenticate_admin, only: [ :new, :create, :edit, :destroy, :update ]
+[...]
+```
+
+* The penultimate line before the last "end" should be blank;
+
+Example:
+```ruby
+[...]
+
+  private
+
+  # Name: question_params.
+  # Objective:
+  # Parameters: year, area, number, enunciation, reference, image, right_answer,
+  #             alternatives attributes identifier, alternatives attributes letter,
+  #             alternatives attributes description.
+  # Return: nothing.
+
+  def question_params
+    params.require(:question).permit(:year,:area,:number,:enunciation,:reference,:image,:right_answer,
+    :alternatives_attributes => [:id, :letter, :description])
+  end
+
+end
+```
+
+* The first line in the method should be blank line.
+
+Example:
+```ruby
+  # Name: upload_questions.
+  # Objective: this method updates the questions.
+  # Parameters: questions file.
+  # Return: redirects to the questions page.
+
+  def upload_questions
+
+    uploaded_file = params[:questions_file]
+    raise Exception if uploaded_file.nil?
+    file_content = uploaded_file.read
+    Parser.read_questions(file_content)
+    flash[:success] = "Questões armazenadas com sucesso."
+
+    return redirect_to questions_path
+
+  end
+```
+
+* If the method is short there must be a blank line after the start and a blank line before the " end".
+
+Example:
+```ruby
+  # Name: index.
+  # Objective: this method organizes issues per year and number.
+  # Parameters: year and number.
+  # Return: questions.
+
+  def index
+
+    @questions = Question.all.order(:year, :number)
+    return @questions
+
+  end
+```
+
+* If the method is long before and after the "return" must be a blank line to make explicit the function returns:
+
+Example:
+```ruby
+  # Name: recommended.
+  # Objective: this method instantiates allocates the questions by classification in area.
+  # Parameters: don't have parameters.
+  # Return: questions.
+
+  def recommended
+
+    areas = ["ciências da natureza e suas tecnologias",
+             "ciências humanas e suas tecnologias",
+             "linguagens, códigos e suas tecnologias",
+             "matemática e suas tecnologias"]
+    @questions = []
+    areas.each do |area|
+      classification = current_user.classification(area)
+      @questions = @questions | instance_eval("Question.#{classification}_questions('#{area}')")
+    end
+    @questions = @questions.select { |q| !current_user.accepted_questions.include? q.id }
+
+    return @questions
+
+  end
+```
